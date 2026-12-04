@@ -2,9 +2,12 @@
 namespace CRM\CivixBundle\Builder;
 
 use Civix;
+use CRM\CivixBundle\Utils\ComposerJson;
+use CRM\CivixBundle\Utils\Files;
 use CRM\CivixBundle\Utils\Versioning;
 use LicenseData\Repository;
 use SimpleXMLElement;
+use Symfony\Component\Console\Output\OutputInterface;
 
 /**
  * Build/update info.xml
@@ -13,6 +16,14 @@ class Info extends XML {
 
   const MINIMUM_COMPATIBILITY_NEW_EXTENSION = '5.36';
   const CURRENT_PHP_VERSIONS = ['8.1', '8.2', '8.3', '8.4', '8.5'];
+
+  /**
+   * @var string|null
+   *   Tracks the highest minimum compatibility version requested via
+   *   raiseCompatibilityMinimum() since the last save(), so composer.json can
+   *   be kept in sync when info.xml is saved.
+   */
+  protected ?string $raisedCompatibilityMinimum = NULL;
 
   public function init(&$ctx) {
     $ctx += [
@@ -285,6 +296,25 @@ class Info extends XML {
         $xml->addChild('compatibility');
       }
       $xml->compatibility->addChild('ver', $newMin);
+    }
+
+    if ($this->raisedCompatibilityMinimum === NULL || version_compare($newMin, $this->raisedCompatibilityMinimum, '>')) {
+      $this->raisedCompatibilityMinimum = $newMin;
+    }
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function save(&$ctx, OutputInterface $output) {
+    parent::save($ctx, $output);
+
+    if ($this->raisedCompatibilityMinimum !== NULL) {
+      $composerPath = dirname($this->path) . DIRECTORY_SEPARATOR . 'composer.json';
+      if (ComposerJson::raiseCompatibilityMinimum($composerPath, $this->raisedCompatibilityMinimum)) {
+        $output->writeln("<info>Write</info> " . Files::relativize($composerPath));
+      }
+      $this->raisedCompatibilityMinimum = NULL;
     }
   }
 
