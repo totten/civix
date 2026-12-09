@@ -14,15 +14,12 @@ class AddEntityTest extends \PHPUnit\Framework\TestCase {
 
   private $entityFiles = [
     'CRM/CivixAddentity/DAO/Bread.php',
-    'CRM/CivixAddentity/BAO/Bread.php',
     'schema/Bread.entityType.php',
 
     'CRM/CivixAddentity/DAO/Sandwich.php',
-    'CRM/CivixAddentity/BAO/Sandwich.php',
     'schema/Sandwich.entityType.php',
 
     'CRM/CivixAddentity/DAO/Flour.php',
-    'CRM/CivixAddentity/BAO/Flour.php',
     'schema/Flour.entityType.php',
   ];
 
