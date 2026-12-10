@@ -58,6 +58,11 @@ explicitly.');
     $ctx['basedir'] = \CRM\CivixBundle\Application::findExtDir();
     $basedir = new Path($ctx['basedir']);
 
+    // Raise the minimum before loading our own copy of info.xml, so that both copies agree.
+    Civix::generator()->updateInfo(function(Info $info) {
+      $info->raiseCompatibilityMinimum('5.75');
+    });
+
     $info = new Info($basedir->string('info.xml'));
     $info->load($ctx);
 
