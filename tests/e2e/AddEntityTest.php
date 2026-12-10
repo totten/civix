@@ -72,7 +72,6 @@ class AddEntityTest extends \PHPUnit\Framework\TestCase {
     $civixPhpFile = $this->getExtPath('civix_addentity.civix.php');
     $content = file_get_contents($civixPhpFile);
     $this->assertStringSequence([
-      '($GLOBALS[\'_PathLoad\'][0] ?? require __DIR__ . \'/mixin/lib/pathload-0.php\');',
       'pathload()->addSearchDir(__DIR__ . \'/mixin/lib\');',
       '    pathload()->loadPackage(\'civimix-schema@5\', TRUE);',
     ], $content);

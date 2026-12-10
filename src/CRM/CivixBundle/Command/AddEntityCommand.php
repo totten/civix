@@ -117,6 +117,10 @@ explicitly.');
 
     Civix::generator()->updateModuleCivixPhp();
 
+    Civix::generator()->updateInfo(function(\CRM\CivixBundle\Builder\Info $info) {
+      $info->raiseCompatibilityMinimum(5.75);
+    });
+
     if ($apiVersions == [4]) {
       $output->writeln('<comment>Generated API skeletons for APIv4.</comment>');
     }
