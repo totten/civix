@@ -14,15 +14,12 @@ class AddEntityTest extends \PHPUnit\Framework\TestCase {
 
   private $entityFiles = [
     'CRM/CivixAddentity/DAO/Bread.php',
-    'CRM/CivixAddentity/BAO/Bread.php',
     'schema/Bread.entityType.php',
 
     'CRM/CivixAddentity/DAO/Sandwich.php',
-    'CRM/CivixAddentity/BAO/Sandwich.php',
     'schema/Sandwich.entityType.php',
 
     'CRM/CivixAddentity/DAO/Flour.php',
-    'CRM/CivixAddentity/BAO/Flour.php',
     'schema/Flour.entityType.php',
   ];
 
@@ -75,7 +72,6 @@ class AddEntityTest extends \PHPUnit\Framework\TestCase {
     $civixPhpFile = $this->getExtPath('civix_addentity.civix.php');
     $content = file_get_contents($civixPhpFile);
     $this->assertStringSequence([
-      '($GLOBALS[\'_PathLoad\'][0] ?? require __DIR__ . \'/mixin/lib/pathload-0.php\');',
       'pathload()->addSearchDir(__DIR__ . \'/mixin/lib\');',
       '    pathload()->loadPackage(\'civimix-schema@5\', TRUE);',
     ], $content);

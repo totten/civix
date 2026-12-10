@@ -96,7 +96,6 @@ explicitly.');
       $ext->builders['dirs']->addPath(dirname($ctx['api4File']));
       $ext->builders['api4.php'] = new Template('entity-api4.php.php', $ctx['api4File'], FALSE, Civix::templating());
     }
-    $ext->builders['bao.php'] = new Template('entity-bao.php.php', $ctx['baoClassFile'], FALSE, Civix::templating());
 
     if (!file_exists($ctx['entityTypeFile'])) {
       $entityDefn = $this->createDefaultSchema($ctx['entityNameCamel'], $ctx['tableName'], $ctx['daoClassName']);
@@ -117,6 +116,10 @@ explicitly.');
     }
 
     Civix::generator()->updateModuleCivixPhp();
+
+    Civix::generator()->updateInfo(function(\CRM\CivixBundle\Builder\Info $info) {
+      $info->raiseCompatibilityMinimum(5.75);
+    });
 
     if ($apiVersions == [4]) {
       $output->writeln('<comment>Generated API skeletons for APIv4.</comment>');
