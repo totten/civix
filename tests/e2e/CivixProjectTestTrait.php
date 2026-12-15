@@ -372,14 +372,14 @@ trait CivixProjectTestTrait {
    * @return array
    *   [0 => InputInterface, 1 => OutputInterface]
    */
-  protected function createInputOutput(array $argv = NULL): array {
+  protected function createInputOutput(?array $argv = NULL): array {
     $input = new ArgvInput($argv);
     $input->setInteractive(FALSE);
     $output = new NullOutput();
     return [$input, $output];
   }
 
-  protected function assertTesterOk(CommandTester $tester, string $message = NULL) {
+  protected function assertTesterOk(CommandTester $tester, ?string $message = NULL) {
     if ($tester->getStatusCode() !== 0) {
       $message = $message ?: 'Failed to run command';
       $command = is_callable([$tester, 'getCommandLine']) ? $tester->getCommandLine() : "(unknown)";
