@@ -108,6 +108,17 @@ class Checker {
   }
 
   /**
+   * Determine whether extension source calls its navigation menu helper.
+   *
+   * @return bool
+   */
+  public function usesNavigationMenuHelper(): bool {
+    $helper = '_' . $this->generator->infoXml->getFile() . '_civix_insert_navigation_menu';
+    $pattern = '/\b' . preg_quote($helper, '/') . '\b/';
+    return !empty($this->grep($pattern, [''], '*.php', '/\\.civix\\.php$/'));
+  }
+
+  /**
    * @param string $pattern
    *   Regex.
    * @return bool
@@ -173,12 +184,14 @@ class Checker {
    *   List of relative to search. Ex: ['CRM', 'Civi']
    * @param string $wildcard
    *   File-extension to search. Ex: '*.php'
+   * @param string|null $exclude
+   *    Regex for excluding file and directory paths.
    * @return array
    */
-  public function grep(string $bodyPattern, array $dirs, string $wildcard): array {
+  public function grep(string $bodyPattern, array $dirs, string $wildcard, ?string $exclude = NULL): array {
     $matches = [];
     foreach ($dirs as $dir) {
-      $files = Files::findFiles(\Civix::extDir($dir), $wildcard);
+      $files = Files::findFiles(\Civix::extDir($dir), $wildcard, $exclude);
       $matches = array_merge($matches, Files::grepFiles($bodyPattern, $files));
     }
     return $matches;

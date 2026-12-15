@@ -38,11 +38,13 @@ class Files {
   }
 
   /**
-   * @param $dir
-   * @param $pattern
+   * @param string $dir
+   * @param string $pattern
+   * @param string|null $exclude
+   *   Regex for excluding file and directory paths.
    * @return array
    */
-  public static function findFiles($dir, $pattern) {
+  public static function findFiles(string $dir, string $pattern, ?string $exclude = NULL): array {
     if (!is_dir($dir) || !is_readable($dir)) {
       return [];
     }
@@ -55,7 +57,10 @@ class Files {
       $matches = glob("$subdir/$pattern");
       if (is_array($matches)) {
         foreach ($matches as $match) {
-          if (!is_dir($match)) {
+          if (
+            !is_dir($match)
+            && (empty($exclude) || !preg_match($exclude, $match))
+          ) {
             $result[] = $match;
           }
         }
@@ -71,7 +76,7 @@ class Files {
           if (
             $entry !== '.'
             && $entry !== '..'
-            && (empty($excludeDirsPattern) || !preg_match($excludeDirsPattern, $path))
+            && (empty($exclude) || !preg_match($exclude, $path))
             && is_dir($path)
             && is_readable($path)
           ) {
