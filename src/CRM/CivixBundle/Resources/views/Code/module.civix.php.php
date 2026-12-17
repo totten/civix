@@ -187,9 +187,12 @@ function _<?php echo $mainFile ?>_civix_civicrm_enable(): void {
   _<?php echo $mainFile ?>_civix_civicrm_config();
 <?php echo $_invokePolyfill; ?>
 }
+<?php if (\Civix::checker()->usesNavigationMenuHelper()) { ?>
 
 /**
  * Inserts a navigation menu item at a given place in the hierarchy.
+ *
+ * @deprecated - use managed entities
  *
  * @param array $menu - menu hierarchy
  * @param string $path - path to parent of this item, e.g. 'my_extension/submenu'
@@ -226,3 +229,4 @@ function _<?php echo $mainFile ?>_civix_insert_navigation_menu(&$menu, $path, $i
     return $found;
   }
 }
+<?php }
