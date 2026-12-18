@@ -134,20 +134,6 @@ Most upgrade steps should be safe to re-run repeatedly, but this is not guarante
     $gen->cleanEmptyLines();
     $gen->reconcileMixins();
     $gen->updateModuleCivixPhp();
-
-    /**
-     * @var \CRM\CivixBundle\Builder\Info $info
-     */
-    [$ctx, $info] = $this->loadCtxInfo();
-    $basedir = new Path(\CRM\CivixBundle\Application::findExtDir());
-
-    if ($ctx['namespace']) {
-      $phpFile = $basedir->string(Naming::createClassFile($ctx['namespace'], 'Upgrader', 'Base.php'));
-      if (file_exists($phpFile)) {
-        \Civix::output()->writeln(sprintf('<info>Write</info> %s', Files::relativize($phpFile)));
-        file_put_contents($phpFile, Civix::templating()->render('upgrader-base.php.php', $ctx));
-      }
-    }
   }
 
   protected function loadCtxInfo(): array {
