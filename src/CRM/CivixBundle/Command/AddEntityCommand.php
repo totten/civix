@@ -58,6 +58,11 @@ explicitly.');
     $ctx['basedir'] = \CRM\CivixBundle\Application::findExtDir();
     $basedir = new Path($ctx['basedir']);
 
+    // Raise the minimum before loading our own copy of info.xml, so that both copies agree.
+    Civix::generator()->updateInfo(function(Info $info) {
+      $info->raiseCompatibilityMinimum('5.75');
+    });
+
     $info = new Info($basedir->string('info.xml'));
     $info->load($ctx);
 
@@ -79,14 +84,12 @@ explicitly.');
     $ctx['api4File'] = $basedir->string('Civi', 'Api4', $ctx['entityNameCamel'] . '.php');
     $ctx['daoClassName'] = strtr($ctx['namespace'], '/', '_') . '_DAO_' . $input->getArgument('<EntityName>');
     $ctx['daoClassFile'] = $basedir->string(strtr($ctx['daoClassName'], '_', '/') . '.php');
-    $ctx['baoClassName'] = strtr($ctx['namespace'], '/', '_') . '_BAO_' . $input->getArgument('<EntityName>');
-    $ctx['baoClassFile'] = $basedir->string(strtr($ctx['baoClassName'], '_', '/') . '.php');
     $ctx['entityTypeFile'] = $basedir->string('schema', $input->getArgument('<EntityName>') . '.entityType.php');
     $ctx['extensionName'] = $info->getExtensionName();
 
     $ext = new Collection();
     $ext->builders['dirs'] = new Dirs([
-      dirname($ctx['baoClassFile']),
+      dirname($ctx['daoClassFile']),
     ]);
     $ext->builders['dirs']->save($ctx, $output);
 
@@ -96,7 +99,6 @@ explicitly.');
       $ext->builders['dirs']->addPath(dirname($ctx['api4File']));
       $ext->builders['api4.php'] = new Template('entity-api4.php.php', $ctx['api4File'], FALSE, Civix::templating());
     }
-    $ext->builders['bao.php'] = new Template('entity-bao.php.php', $ctx['baoClassFile'], FALSE, Civix::templating());
 
     if (!file_exists($ctx['entityTypeFile'])) {
       $entityDefn = $this->createDefaultSchema($ctx['entityNameCamel'], $ctx['tableName'], $ctx['daoClassName']);
