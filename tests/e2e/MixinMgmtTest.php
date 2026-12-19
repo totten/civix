@@ -103,10 +103,10 @@ class MixinMgmtTest extends \PHPUnit\Framework\TestCase {
     $this->assertEquals('5.51', trim($this->civixInfoGet('compatibility/ver')->getDisplay()));
     $this->assertFileGlobs(['mixin/polyfill.php' => 0]);
     $this->assertMixinStatuses([
-      // These are active but don't need backports (for 5.51).
+      // Some are active but don't need backports (for 5.51). Others need backports of newer revisions.
       'setting-php@1' => 'on+backport',
       'menu-xml@1' => 'on',
-      'scan-classes@1' => 'on',
+      'scan-classes@1' => 'on+backport',
       'mgd-php@2' => 'on+backport',
       'include-path@1' => 'on+backport',
     ]);
