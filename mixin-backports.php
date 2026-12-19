@@ -37,11 +37,11 @@ return [
     'minimum' => '5.27', /* Compat may go back further; haven't tested */
   ],
   'entity-types-php@1' => [
-    'version' => '1.0.0',
-    'sha256' => 'f8e10aac991b2b3acac269a1fca81f883a295908990687959e790885a2e410c2',
-    'remote' => 'https://raw.githubusercontent.com/civicrm/civicrm-core/5.57.0/mixin/entity-types-php%401/mixin.php',
+    'version' => '1.0.1',
+    'sha256' => '6d20aade2bcbc16f502c18a70fb951e9be95bd29d8304841f3a6dde635a52d9f',
+    'remote' => 'https://raw.githubusercontent.com/civicrm/civicrm-core/216a9e60ed747f648e9f844543f7b9c95b644ae9/mixin/entity-types-php@1/mixin.php',
     'local' => 'extern/mixin/entity-types-php@1/mixin.php',
-    'provided-by' => '5.57.beta1',
+    'provided-by' => '6.9',
     'minimum' => '5.45',
   ],
   'entity-types-php@2' => [
@@ -85,12 +85,12 @@ return [
     'minimum' => '5.27', /* Compat may go back further; haven't tested */
   ],
   'scan-classes@1' => [
-    // scan-calsses is not meaningful to backport, but tracking metadata helps with admin.
-    'version' => '1.0.0',
-    'sha256' => '68b543079255d3d92773a5d75f5b033b3227b595337ece207f6dec865a54f0c4',
-    'remote' => 'https://raw.githubusercontent.com/civicrm/civicrm-core/4b0558d911bfcbd81e1f5199b0eb0c837c7c8205/mixin/scan-classes@1/mixin.php',
+    // scan-classes is not meaningful to backport before 5.51 (see 'minimum'). For 5.51-5.62, the backport provides v1.1 (which skips test folders).
+    'version' => '1.1.0',
+    'sha256' => '830f2b4365f905f6a3bda7d230d97db6a21c3f514d737fed693ac7b7afbaec6e',
+    'remote' => 'https://raw.githubusercontent.com/civicrm/civicrm-core/5c786e75224fbfa5530662d4c1793d5e4d659c67/mixin/scan-classes@1/mixin.php',
     'local' => 'extern/mixin/scan-classes@1/mixin.php',
-    'provided-by' => '5.51.beta2',
+    'provided-by' => '5.63',
     'minimum' => '5.51', /* No point in deploying no systems that lack civicrm-core:693067e365915ce280217047009c9e87d70d0719 */
   ],
   'setting-admin@1' => [
