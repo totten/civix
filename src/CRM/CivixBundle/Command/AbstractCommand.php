@@ -2,6 +2,7 @@
 namespace CRM\CivixBundle\Command;
 
 use CRM\CivixBundle\Builder\Info;
+use CRM\CivixBundle\UpgradeRequiredException;
 use Civix;
 use CRM\CivixBundle\Utils\Path;
 use CRM\CivixBundle\Utils\Versioning;
@@ -34,6 +35,11 @@ abstract class AbstractCommand extends Command {
       \Civix::ioStack()->push($input, $output);
       return parent::run($input, $output);
     }
+    catch (UpgradeRequiredException $e) {
+      // An expected condition, not a bug: show a plain error instead of a stack-trace.
+      \Civix::io()->error($e->getMessage());
+      return 1;
+    }
     finally {
       \Civix::ioStack()->pop();
     }
@@ -50,13 +56,16 @@ abstract class AbstractCommand extends Command {
     return $info;
   }
 
+  /**
+   * @throws \CRM\CivixBundle\UpgradeRequiredException
+   */
   protected function assertCurrentFormat() {
     // Note: getModuleInfo() asserts that type is 'module'
     $info = $this->getModuleInfo($ctx);
     $actualVersion = $info->detectFormat();
     $expectedVersion = Civix::upgradeList()->getHeadVersion();
     if (version_compare($actualVersion, $expectedVersion, '<')) {
-      throw new \Exception("This extension requires an upgrade for the file-format (current=$actualVersion; expected=$expectedVersion). Please run 'civix upgrade' before generating code.");
+      throw new UpgradeRequiredException("This extension requires an upgrade for the file-format (current=$actualVersion; expected=$expectedVersion). Please run 'civix upgrade' first.");
     }
   }
 
@@ -88,7 +97,7 @@ abstract class AbstractCommand extends Command {
     if ($minCompatibility === NULL || version_compare($minCompatibility, $earliestStable, '<')) {
       $minText = $minCompatibility ? "set to $minCompatibility which is EOL" : 'undeclared';
       $note = sprintf(
-        'This is a good time to bump the minimum compatability version. It\'s currently %s. The oldest secure release of CiviCRM is %s.',
+        'This is a good time to bump the minimum compatibility version. It\'s currently %s. The oldest secure release of CiviCRM is %s.',
         $minText,
         $earliestStable
       );
@@ -129,7 +138,7 @@ abstract class AbstractCommand extends Command {
       }
 
       $note = sprintf(
-        'This is a good time to bump the PHP compatability version. It\'s currently %s. The current supported PHP versions are %s.',
+        'This is a good time to bump the PHP compatibility version. It\'s currently %s. The current supported PHP versions are %s.',
         $minText,
         $currentPhpStr
       );

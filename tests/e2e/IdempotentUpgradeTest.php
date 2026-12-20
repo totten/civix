@@ -307,7 +307,7 @@ class IdempotentUpgradeTest extends \PHPUnit\Framework\TestCase {
     $tester->execute([]);
     $result = $tester->getDisplay(TRUE);
 
-    $this->assertStringNotContainsString('bump the PHP compatability', $result);
+    $this->assertStringNotContainsString('bump the PHP compatibility', $result);
     $this->assertStringNotContainsString('Set php_compatibility to', $result);
   }
 
