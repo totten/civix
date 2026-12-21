@@ -46,6 +46,7 @@ class Application extends \Symfony\Component\Console\Application {
     $commands[] = new Command\MixinCommand();
     $commands[] = new Command\ConvertEntityCommand();
     $commands[] = new Command\PingCommand();
+    $commands[] = new Command\ReleaseCommand();
     $commands[] = new Command\TestRunCommand();
     $commands[] = new Command\UpgradeCommand();
     $commands[] = new Command\InfoGetCommand();
